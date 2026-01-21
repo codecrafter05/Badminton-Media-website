@@ -1,0 +1,22 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class Visit extends Model
+{
+    protected $fillable = [
+        'name',
+        'address',
+        'description',
+        'google_map_link',
+        'price',
+        'category',
+        'images',
+    ];
+
+    protected $casts = [
+        'images' => 'array',
+    ];
+}

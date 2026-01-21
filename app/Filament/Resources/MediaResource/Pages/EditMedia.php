@@ -1,0 +1,29 @@
+<?php
+
+namespace App\Filament\Resources\MediaResource\Pages;
+
+use App\Filament\Resources\MediaResource;
+use Filament\Actions;
+use Filament\Resources\Pages\EditRecord;
+
+class EditMedia extends EditRecord
+{
+    protected static string $resource = MediaResource::class;
+
+    protected function getHeaderActions(): array
+    {
+        return [
+            Actions\DeleteAction::make(),
+        ];
+    }
+    
+    protected function mutateFormDataBeforeSave(array $data): array
+    {
+        // Convert images array to JSON format
+        if (isset($data['images']) && is_array($data['images'])) {
+            $data['images'] = array_values($data['images']); // Re-index array
+        }
+        
+        return $data;
+    }
+}

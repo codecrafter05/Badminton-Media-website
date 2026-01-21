@@ -1,0 +1,22 @@
+<?php
+
+namespace App\Filament\Resources\MediaResource\Pages;
+
+use App\Filament\Resources\MediaResource;
+use Filament\Actions;
+use Filament\Resources\Pages\CreateRecord;
+
+class CreateMedia extends CreateRecord
+{
+    protected static string $resource = MediaResource::class;
+    
+    protected function mutateFormDataBeforeCreate(array $data): array
+    {
+        // Convert images array to JSON format
+        if (isset($data['images']) && is_array($data['images'])) {
+            $data['images'] = array_values($data['images']); // Re-index array
+        }
+        
+        return $data;
+    }
+}
